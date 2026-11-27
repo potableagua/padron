@@ -147,18 +147,21 @@
   .valv-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .valv-cab h1{margin:0;font-size:20px;font-weight:800;color:var(--gris-osc)}
   .valv-cab .hoy{font-size:13px;color:var(--gris)}
+  .v-sec{display:flex;flex-direction:column;gap:8px}
+  .v-sec h2{margin:0;font-family:Montserrat,sans-serif;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--naranja-txt)}
   .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+  .tiles.uno{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
   .tile{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:2px;border:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
   .tile b{font-family:Montserrat,sans-serif;font-size:24px;font-weight:800;line-height:1.1}
   .tile span{font-size:12px;color:var(--gris)}
   .tile.princ{background:var(--naranja-osc);color:#fff}
   .tile.princ span{color:#FFE3C4}
+  .tile.term{background:var(--gris-osc);color:#fff;cursor:default}
+  .tile.term span{color:#E4E4E4}
   .tile.alerta b{color:var(--rojo)}
   .filtros{background:#fff;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
   .filtros label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--gris-osc);flex:1 1 150px}
   .filtros select,.filtros input[type=search]{height:44px;border:1.5px solid #9A9A9A;border-radius:8px;padding:0 10px;background:#fff;font-size:15px;color:var(--texto);width:100%}
-  .filtros label.chk{flex-direction:row;align-items:center;gap:8px;height:44px;font-size:14px;flex:0 1 auto}
-  .chk input{width:20px;height:20px;accent-color:var(--naranja-osc)}
   .v-lista{display:flex;flex-direction:column;gap:14px}
   .v-grupo{display:flex;flex-direction:column;gap:8px}
   .v-grupo-cab{background:var(--gris);color:#fff;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px}
@@ -390,7 +393,14 @@
       </button>
       </div>
     </div>
-    <div class="tiles" id="vTiles"></div>
+    <div class="v-sec">
+      <h2>PENDIENTES</h2>
+      <div class="tiles" id="vTiles"></div>
+    </div>
+    <div class="v-sec">
+      <h2>TERMINADOS</h2>
+      <div class="tiles uno"><div class="tile term"><b id="vTerm">0</b><span>Terminados</span></div></div>
+    </div>
     <div class="filtros">
       <label>Instrucción<select id="fInstr"><option value="">Todas</option></select></label>
       <label>Colonia<select id="fCol"><option value="">Todas</option></select></label>
@@ -402,7 +412,6 @@
         <option value="3">3 días o más</option>
       </select></label>
       <label>Buscar<input type="search" id="fTxt" placeholder="Cuenta o calle" autocomplete="off"></label>
-      <label class="chk"><input type="checkbox" id="fNE"> Solo no localizados</label>
       <button type="button" class="btn-sec" id="fLimpiar">Quitar filtros</button>
     </div>
     <div class="resumen" style="padding:0 2px"><b id="vConteo"></b></div>
@@ -456,7 +465,6 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
   var ORDEN_INSTR = ['COLOCAR', 'ABRIR', 'RETIRAR', 'CANCELAR'];
   var ESTADO_VALV = {
     INSTALADA: 'Válvula instalada',
-    AVISO: 'Domicilio o toma no encontrados (aviso de instalación de válvula)',
     COLOCACION: 'Colocación de válvula pendiente',
     NINGUNO: 'Sin válvula activa',
     CANCELADA: 'Servicio cancelado'
@@ -506,12 +514,11 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     if (s === 'SIN TOMA') return { t: 'Sin toma', c: 'c-gris' };
     if (s.indexOf('SUSP') === 0) return { t: 'Suspensión temporal', c: 'c-gris' };
     if (!v && s.indexOf('VALVULA') === 0) return { t: 'Válvula limitada', c: 'c-amb' };
-    // La tabla de válvulas manda sobre "Notificado" cuando hay válvula, aviso o colocación pendiente
+    // La tabla de válvulas manda sobre "Notificado" cuando hay válvula o colocación pendiente
     if (s === 'NOTIFICADO' && (!v || v === 'NINGUNO')) return { t: 'Notificado', c: 'c-ama' };
     if (s === 'INDEFINIDO') return { t: 'Indefinido', c: 'c-gris' };
     if (c.saldo > 0) {
       if (v === 'INSTALADA') return { t: 'Con adeudo / Válvula instalada', c: 'c-amb larga' };
-      if (v === 'AVISO') return { t: 'Con adeudo / Aviso de instalación de válvula', c: 'c-ama larga' };
       if (v === 'COLOCACION') return { t: 'Con adeudo / Colocación de válvula', c: 'c-ama larga' };
       return { t: 'Con adeudo', c: 'c-rojo' };
     }
@@ -623,7 +630,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     var t = S.token; guardarToken(null);
     llamar('logout', [t], function(){}, { silencio: true, error: function(){} });
     $('lista').innerHTML = ''; $('ficha').classList.add('oculto'); $('resumen').classList.add('oculto'); $('q').value = '';
-    S.valv = null; $('vLista').innerHTML = ''; $('vHechosL').innerHTML = ''; $('vTiles').innerHTML = '';
+    S.valv = null; $('vLista').innerHTML = ''; $('vHechosL').innerHTML = ''; $('vTiles').innerHTML = ''; $('vTerm').textContent = '0';
     mostrar('vLogin');
   });
 
@@ -906,10 +913,10 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     if (sc.value !== prevC) sc.value = '';
   }
 
-  ['fInstr', 'fCol', 'fAtr', 'fNE'].forEach(function(id){ $(id).addEventListener('change', pintarValvulas); });
+  ['fInstr', 'fCol', 'fAtr'].forEach(function(id){ $(id).addEventListener('change', pintarValvulas); });
   $('fTxt').addEventListener('input', pintarValvulas);
   $('fLimpiar').addEventListener('click', limpiarFiltros);
-  function limpiarFiltros(){ $('fInstr').value = ''; $('fCol').value = ''; $('fAtr').value = ''; $('fTxt').value = ''; $('fNE').checked = false; pintarValvulas(); }
+  function limpiarFiltros(){ $('fInstr').value = ''; $('fCol').value = ''; $('fAtr').value = ''; $('fTxt').value = ''; pintarValvulas(); }
 
   function etiquetaAtraso(x){
     if (!x.fiIso) return { t: 'Sin fecha', c: 'c-gris' };
@@ -921,7 +928,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     var r = S.valv; if (!r) return;
     $('vHoy').textContent = 'Hoy ' + r.hoy + ' · atraso en días hábiles';
 
-    // Resumen (siempre del total, sin filtros)
+    // Resumen (siempre del total, sin filtros). Pendientes = ESTATUS PENDIENTE en la hoja.
     var n = { COLOCAR: 0, ABRIR: 0, RETIRAR: 0, CANCELAR: 0 }, atr = 0;
     r.items.forEach(function(x){ n[x.instr] = (n[x.instr] || 0) + 1; if (x.atraso >= 1) atr++; });
     var tiles = $('vTiles'); tiles.innerHTML = '';
@@ -935,9 +942,10 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     ORDEN_INSTR.forEach(function(k){ tile(r.instrucciones[k], n[k], '', function(){ $('fInstr').value = k; pintarValvulas(); }); });
     tile('Atrasados', atr, atr ? 'alerta' : '', function(){ $('fAtr').value = 'A'; pintarValvulas(); });
     tile('Realizados hoy', r.hechos.length, '', function(){ $('vHechos').open = true; $('vHechos').scrollIntoView({ behavior: 'smooth' }); });
+    $('vTerm').textContent = (r.terminados || 0).toLocaleString('es-MX');
 
     // Filtros
-    var fi = $('fInstr').value, fc = $('fCol').value, fa = $('fAtr').value, fne = $('fNE').checked;
+    var fi = $('fInstr').value, fc = $('fCol').value, fa = $('fAtr').value;
     var palabras = norm($('fTxt').value).split(' ').filter(Boolean);
     var lista = r.items.filter(function(x){
       if (fi && x.instr !== fi) return false;
@@ -946,7 +954,6 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
       if (fa === 'A' && x.atraso < 1) return false;
       if (fa === '1' && (x.atraso < 1 || x.atraso > 2)) return false;
       if (fa === '3' && x.atraso < 3) return false;
-      if (fne && !x.intentos) return false;
       if (palabras.length) { var t = ' ' + norm(x.cuenta + ' ' + x.dom) + ' '; if (!palabras.every(function(p){ return t.indexOf(p) !== -1; })) return false; }
       return true;
     });
@@ -1003,7 +1010,6 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     d.appendChild(top);
     d.appendChild(el('span', 'dom', x.dom || 'Sin domicilio en la tabla'));
     d.appendChild(el('span', 'meta', x.fi ? 'Instrucción del ' + x.fi : 'Instrucción sin fecha'));
-    if (x.intentos) d.appendChild(el('div', 'v-alerta c-amb', 'No localizado · ' + x.intentos + (x.intentos === 1 ? ' intento' : ' intentos') + ' · último ' + x.ultimoIntento + (x.ultimoNE ? ' (' + x.ultimoNE.toLowerCase() + ')' : '')));
     if (x.yaPago) d.appendChild(el('div', 'v-alerta c-verde', 'Ya pagó: verificar antes de colocar'));
     if (x.com) d.appendChild(el('span', 'com', x.com));
     if (S.perm.reportar) {
@@ -1127,9 +1133,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
   }
   function kpi(cont, valor, etq, rojo){ var k = el('div', 'kpi' + (rojo ? ' rojo' : '')); k.appendChild(el('b', null, String(valor))); k.appendChild(el('span', null, etq)); cont.appendChild(k); }
   function txtAtraso(p){
-    var t = !p.fiIso ? 'Sin fecha' : p.atraso === 0 ? 'Al día' : p.atraso + (p.atraso === 1 ? ' día' : ' días');
-    if (p.intentos) t += ' · no localizado (' + p.intentos + ')';
-    return t;
+    return !p.fiIso ? 'Sin fecha' : p.atraso === 0 ? 'Al día' : p.atraso + (p.atraso === 1 ? ' día' : ' días');
   }
 
   // ---- gráficas SVG (se imprimen igual en el PDF) ----
@@ -1200,13 +1204,13 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     h.appendChild(el('h2', null, '1. Resumen de la semana'));
     var k1 = el('div', 'kpis');
     kpi(k1, r.resumen.instrTotal, 'Instrucciones dadas');
-    kpi(k1, r.resumen.trabajos, 'Trabajos realizados');
-    kpi(k1, r.resumen.noLocalizados, 'Visitas sin localizar (N/E)', r.resumen.noLocalizados > 0);
+    kpi(k1, r.resumen.trabajos, 'Trabajos terminados');
+    kpi(k1, r.resumen.noLocalizados, 'Domicilio o toma no encontrados');
     h.appendChild(k1);
     var dos = el('div', 'rep-dos');
     var c1 = el('div'); c1.appendChild(el('h3', null, 'Instrucciones dadas'));
     c1.appendChild(tabla([{ t: 'Instrucción' }, { t: 'Cantidad', n: 1 }], ORDEN_INSTR.map(function(k){ return [I[k], r.resumen.instrucciones[k]]; })));
-    var c2 = el('div'); c2.appendChild(el('h3', null, 'Trabajos ejecutados'));
+    var c2 = el('div'); c2.appendChild(el('h3', null, 'Trabajos terminados'));
     c2.appendChild(tabla([{ t: 'Acción' }, { t: 'Cantidad', n: 1 }], r.resumen.acciones.map(function(a){ return [a.t, a.n]; })));
     dos.appendChild(c1); dos.appendChild(c2); h.appendChild(dos);
 
@@ -1216,7 +1220,6 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     kpi(k2, r.estatus.instaladas, 'Válvulas instaladas');
     kpi(k2, r.estatus.pendTotal, 'Trabajos pendientes');
     kpi(k2, r.estatus.atrasados, 'Pendientes atrasados', r.estatus.atrasados > 0);
-    kpi(k2, r.estatus.noLocalizados, 'Pendientes no localizados', r.estatus.noLocalizados > 0);
     kpi(k2, r.estatus.canceladas, 'Servicios cancelados');
     h.appendChild(k2);
     h.appendChild(tabla([{ t: 'Pendientes por instrucción' }, { t: 'Cantidad', n: 1 }], ORDEN_INSTR.map(function(k){ return [I[k], r.estatus.pendientes[k]]; })));
@@ -1225,13 +1228,13 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     // Por equipo (solo cuando hay equipos registrados)
     if (r.usaEquipos) {
       h.appendChild(el('h2', null, (sec++) + '. Trabajos por equipo en la semana'));
-      h.appendChild(tabla([{ t: 'Equipo' }, { t: 'Trabajos realizados', n: 1 }, { t: 'No localizados', n: 1 }, { t: 'Total de visitas', n: 1 }],
+      h.appendChild(tabla([{ t: 'Equipo' }, { t: 'Trabajos realizados', n: 1 }, { t: 'No encontrados (N/E)', n: 1 }, { t: 'Total terminados', n: 1 }],
         r.equipos.map(function(e){ return [e.equipo, e.trabajos, e.ne, e.trabajos + e.ne]; })));
     }
 
     // Ejecutados
-    h.appendChild(el('h2', null, (sec++) + '. Trabajos ejecutados en la semana (' + r.ejecutados.length + ')'));
-    if (!r.ejecutados.length) h.appendChild(el('p', 'sin', 'No hay trabajos ejecutados en esta semana.'));
+    h.appendChild(el('h2', null, (sec++) + '. Trabajos terminados en la semana (' + r.ejecutados.length + ')'));
+    if (!r.ejecutados.length) h.appendChild(el('p', 'sin', 'No hay trabajos terminados en esta semana.'));
     else h.appendChild(tabla([{ t: 'Fecha' }, { t: 'Cuenta' }, { t: 'Domicilio' }, { t: 'Instrucción' }, { t: 'Acción' }].concat(r.usaEquipos ? [{ t: 'Equipo' }] : []),
       r.ejecutados.map(function(x){ var a = el('span', x.ne ? 't-rojo-b' : null, x.acc); var f = [x.fe, x.cuenta, x.dom, I[x.instr] || '', a]; if (r.usaEquipos) f.push(x.equipo || '—'); return f; })));
 
@@ -1241,7 +1244,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
       h.appendChild(el('h3', null, g[0] + ' (' + g[1].length + ')'));
       if (!g[1].length) { h.appendChild(el('p', 'sin', 'Ninguno.')); return; }
       h.appendChild(tabla([{ t: 'Cuenta' }, { t: 'Domicilio' }, { t: 'Instrucción' }, { t: 'Fecha de instrucción' }, { t: 'Atraso (días hábiles)' }],
-        g[1].map(function(p){ var a = el('span', p.atraso >= 3 || p.intentos ? 't-rojo-b' : null, txtAtraso(p)); return [p.cuenta, p.dom, I[p.instr] || '', p.fi || '—', a]; })));
+        g[1].map(function(p){ var a = el('span', p.atraso >= 3 ? 't-rojo-b' : null, txtAtraso(p)); return [p.cuenta, p.dom, I[p.instr] || '', p.fi || '—', a]; })));
     });
 
     // Acumulado desde el inicio
@@ -1252,12 +1255,12 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
       kpi(k3, ac.tot.col, 'Válvulas colocadas');
       kpi(k3, ac.tot.abr, 'Abiertas / reconectadas');
       kpi(k3, ac.tot.can, 'Cancelaciones de servicio');
-      kpi(k3, ac.tot.ne, 'Visitas sin localizar');
+      kpi(k3, ac.tot.ne, 'Domicilio o toma no encontrados');
       kpi(k3, ac.tot.activas, 'Válvulas activas al ' + r.corte);
       h.appendChild(k3);
       h.appendChild(graficaBarras(ac.semanas));
       h.appendChild(graficaLinea(ac.semanas));
-      h.appendChild(tabla([{ t: 'Semana (lunes)' }, { t: 'Colocadas', n: 1 }, { t: 'Abiertas', n: 1 }, { t: 'Cancelaciones', n: 1 }, { t: 'Sin localizar', n: 1 }, { t: 'Activas al cierre', n: 1 }],
+      h.appendChild(tabla([{ t: 'Semana (lunes)' }, { t: 'Colocadas', n: 1 }, { t: 'Abiertas', n: 1 }, { t: 'Cancelaciones', n: 1 }, { t: 'No encontrados', n: 1 }, { t: 'Activas al cierre', n: 1 }],
         ac.semanas.map(function(w){ return [w.lunes, w.col, w.abr, w.can, w.ne, w.activas]; })));
     }
 
