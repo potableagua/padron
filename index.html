@@ -159,6 +159,49 @@
   .tile.term{background:var(--gris-osc);color:#fff;cursor:default}
   .tile.term span{color:#E4E4E4}
   .tile.alerta b{color:var(--rojo)}
+  .tiles.dos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}
+  .tiles.dos .tile{cursor:default}
+  .v-busca{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--gris-osc)}
+  .v-busca input{height:46px;border:1.5px solid #9A9A9A;border-radius:10px;padding:0 12px;font-size:16px;background:#fff;color:var(--texto)}
+  .v-banner{border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+  .v-banner.amb{background:var(--ama-bg);color:var(--ama)} .v-banner.azul{background:var(--azul-bg);color:var(--azul)}
+  .v-errores{background:var(--rojo-bg);color:var(--rojo);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .v-errores .btn-sec{align-self:flex-start;height:40px;border-color:var(--rojo);color:var(--rojo)}
+  .ubic{display:flex;flex-direction:column;gap:6px}
+  .ubic-ok{color:var(--verde);font-weight:600;font-size:14px} .ubic-err{color:var(--rojo);font-size:13px;line-height:1.4} .ubic-txt{color:var(--gris);font-size:13px;line-height:1.4}
+  .btn-ubic{height:46px;border:0;border-radius:10px;background:var(--azul);color:#fff;font-weight:700;font-size:15px;cursor:pointer;align-self:flex-start;padding:0 16px}
+  .lab{font-size:13px;font-weight:600;color:var(--gris-osc)}
+  .foto-fila{display:flex;gap:12px;align-items:center}
+  .foto-fila img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none}
+  .btn-foto{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:44px}
+  .btn-foto.deshab{opacity:.45;cursor:not-allowed}
+  .conf{gap:12px}
+  .conf-cab{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .conf-cab p{margin:0;font-size:14px}
+  .conf-ico{width:56px;height:56px;border-radius:28px;background:var(--amb-bg);display:flex;align-items:center;justify-content:center}
+  .conf-datos{background:#F7F7F7;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .conf-datos .f{display:flex;justify-content:space-between;gap:10px}
+  .conf-datos .f span{color:var(--gris)} .conf-datos .f b{text-align:right}
+  .conf-acc{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:8px 0}
+  .conf-acc span{color:var(--gris)} .conf-acc b{font-family:Montserrat,sans-serif;font-size:22px;color:var(--naranja-osc)}
+  .btn.grande{height:54px;font-size:17px}
+  #vConf{z-index:45}
+  .seg-cols{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+  .seg-card{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .seg-card h2{margin:0;font-size:14px;font-weight:800;color:var(--gris-osc)}
+  #sMapa{height:420px;border-radius:10px;background:#E8EDF1;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:13px}
+  .seg-bit{max-height:460px;overflow:auto}
+  .ev{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--linea);font-size:13px}
+  .ev:first-child{border-top:0}
+  .ev .dot{width:12px;height:12px;border-radius:6px;margin-top:3px;flex:none}
+  .ev .tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .ev .tit{display:flex;justify-content:space-between;gap:8px}
+  .ev .det{color:var(--gris)}
+  .ev .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .seg-tabla{width:100%;border-collapse:collapse;font-size:13px}
+  .seg-tabla th{background:var(--gris);color:#fff;text-align:left;padding:7px 9px;font-weight:600}
+  .seg-tabla td{border-bottom:1px solid var(--linea);padding:7px 9px}
+  .seg-tabla .n{text-align:right;white-space:nowrap}
   .filtros{background:#fff;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
   .filtros label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--gris-osc);flex:1 1 150px}
   .filtros select,.filtros input[type=search]{height:44px;border:1.5px solid #9A9A9A;border-radius:8px;padding:0 10px;background:#fff;font-size:15px;color:var(--texto);width:100%}
@@ -354,6 +397,7 @@
     <nav class="navsec oculto" id="navSecc" aria-label="Secciones">
       <button type="button" data-sec="padron" aria-pressed="true">Padrón</button>
       <button type="button" data-sec="valv" aria-pressed="false">Válvulas</button>
+      <button type="button" data-sec="seg" aria-pressed="false">Seguimiento</button>
     </nav>
     <div class="menu-usuario oculto" id="menuUsuario">
       <div class="nom" id="mNombre"></div>
@@ -400,8 +444,10 @@
 
   <!-- ============ VÁLVULAS ============ -->
   <section id="secValv" class="valv oculto">
+    <div id="vEstado" class="v-banner oculto" role="status"></div>
+    <div id="vErrores" class="v-errores oculto" role="alert"></div>
     <div class="valv-cab">
-      <div><h1>Control de válvulas</h1><span class="hoy" id="vHoy"></span></div>
+      <div><h1>Válvulas pendientes</h1><span class="hoy" id="vHoy"></span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto">
       <button class="btn-nueva oculto" type="button" id="vReporteBtn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
@@ -413,30 +459,34 @@
       </button>
       </div>
     </div>
-    <div class="v-sec">
-      <h2>PENDIENTES</h2>
-      <div class="tiles" id="vTiles"></div>
+    <div class="tiles dos">
+      <div class="tile princ"><b id="vNPend">0</b><span>Pendientes</span></div>
+      <div class="tile term"><b id="vNTerm">0</b><span>Terminados esta semana</span></div>
     </div>
-    <div class="v-sec">
-      <h2>TERMINADOS</h2>
-      <div class="tiles uno"><div class="tile term"><b id="vTerm">0</b><span>Terminados</span></div></div>
-    </div>
-    <div class="filtros">
-      <label>Instrucción<select id="fInstr"><option value="">Todas</option></select></label>
-      <label>Colonia<select id="fCol"><option value="">Todas</option></select></label>
-      <label>Atraso<select id="fAtr">
-        <option value="">Todos</option>
-        <option value="0">De hoy</option>
-        <option value="A">Atrasados (1 día o más)</option>
-        <option value="1">1 a 2 días</option>
-        <option value="3">3 días o más</option>
-      </select></label>
-      <label>Buscar<input type="search" id="fTxt" placeholder="Cuenta o calle" autocomplete="off"></label>
-      <button type="button" class="btn-sec" id="fLimpiar">Quitar filtros</button>
-    </div>
+    <label class="v-busca">Buscar<input type="search" id="fTxt" placeholder="Cuenta o calle" autocomplete="off"></label>
     <div class="resumen" style="padding:0 2px"><b id="vConteo"></b></div>
     <div id="vLista" class="v-lista"></div>
-    <details class="hechos" id="vHechos"><summary id="vHechosT">Realizados hoy</summary><div id="vHechosL"></div></details>
+  </section>
+
+  <!-- ============ SEGUIMIENTO (ADMIN y DIRECCIÓN) ============ -->
+  <section id="secSeg" class="valv oculto" style="max-width:1240px">
+    <div class="valv-cab">
+      <div><h1>Seguimiento de trabajos</h1><span class="hoy" id="sRango"></span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto">
+        <a class="btn-nueva" id="sHoja" href="#" target="_blank" rel="noopener" style="text-decoration:none">Abrir hoja en Drive</a>
+        <button class="btn-nueva" type="button" id="sAct">Actualizar</button>
+      </div>
+    </div>
+    <div class="filtros">
+      <label>Periodo<select id="sPer"><option value="HOY">Hoy</option><option value="SEMANA" selected>Esta semana</option><option value="MES">Este mes</option></select></label>
+      <label>Equipo<select id="sEq"><option value="">Todos</option></select></label>
+    </div>
+    <div class="tiles" id="sKpis"></div>
+    <div class="seg-cols">
+      <div class="seg-card" style="flex:999 1 560px"><h2>Mapa de reportes</h2><div id="sMapa">Cargando mapa…</div><p class="ayuda">Verde: reportado desde la app · Azul: guardado sin señal. Los reportes sin ubicación no aparecen en el mapa (ver bitácora).</p></div>
+      <div class="seg-card" style="flex:1 1 340px"><h2>Bitácora</h2><div id="sBit" class="seg-bit"></div></div>
+    </div>
+    <div class="seg-card"><h2>Atención por equipo</h2><div style="overflow-x:auto"><table class="seg-tabla" id="sEqT"></table></div><p class="ayuda">Promedio de atención: días hábiles entre la fecha de instrucción y la de ejecución.</p></div>
   </section>
 
   <footer class="pie" id="pie"></footer>
@@ -455,9 +505,33 @@
       <textarea id="mCom" maxlength="300" placeholder="Ej. casa deshabitada, toma enterrada, referencias del domicilio"></textarea>
       <span class="contador" id="mCont">0/300</span>
     </div>
+    <div class="campo"><span class="lab">Ubicación (obligatoria)</span><div id="mUbic" class="ubic"></div></div>
+    <div class="campo"><span class="lab">Foto de evidencia (obligatoria)</span>
+      <div class="foto-fila">
+        <img id="mFotoPrev" class="oculto" alt="Foto tomada">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span class="ayuda" id="mFotoTxt"></span>
+          <label class="btn-sec btn-foto" id="mFotoBtn"><span id="mFotoBtnT">Tomar foto</span><input type="file" accept="image/*" capture="environment" id="mFoto" class="sr"></label>
+        </div>
+      </div>
+    </div>
     <div id="mMsg" class="msg err oculto" role="alert"></div>
     <div class="botones"><button type="button" class="btn-sec" id="mCancelar">Cancelar</button><button type="submit" class="btn">Guardar</button></div>
   </form>
+</div>
+
+<!-- ============ CONFIRMACIÓN DEL REPORTE ============ -->
+<div id="vConf" class="modal oculto" role="alertdialog" aria-modal="true" aria-labelledby="cTit">
+  <div class="modal-caja conf">
+    <div class="conf-cab">
+      <div class="conf-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B35300" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><circle cx="12" cy="16.3" r=".6" fill="#B35300"/></svg></div>
+      <h2 id="cTit">¿Confirmas el reporte?</h2>
+      <p class="ayuda">Revisa que todo sea correcto antes de guardar.</p>
+    </div>
+    <div class="conf-datos" id="cDatos"></div>
+    <button type="button" class="btn grande" id="cSi">Sí, es correcto</button>
+    <button type="button" class="btn-sec" id="cNo" style="height:50px;font-size:16px">No, quiero cambiarlo</button>
+  </div>
 </div>
 
 <!-- ============ REPORTE SEMANAL ============ -->
@@ -523,7 +597,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
         cargando(false);
         ok(res ? res.data : null);
       })
-      .catch(function(e){ fallo('No se pudo conectar con el servidor. Revisa tu conexión a internet e intenta de nuevo.'); });
+      .catch(function(e){ if (opciones.red) { cargando(false); opciones.red(); return; } fallo('No se pudo conectar con el servidor. Revisa tu conexión a internet e intenta de nuevo.'); });
   }
 
   // Estatus → etiqueta y color (c.valv viene de la tabla de válvulas, que manda sobre el estado de toma)
@@ -585,6 +659,10 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     S.nombre = r.nombre;
     S.rol = r.rol || 'CONSULTA';
     S.perm = r.permisos || { padron: S.rol !== 'CAMPO', valvulas: S.rol === 'ADMIN' || S.rol === 'CAMPO', reportar: S.rol === 'ADMIN' || S.rol === 'CAMPO', pdf: false };
+    sincronizando = false;
+    guardarLS(CLAVE_PERFIL, { nombre: r.nombre, rol: S.rol, permisos: S.perm, actualizado: r.actualizado });
+    // El instalador no cierra sesión (la sesión se le cierra desde la hoja: Restablecer contraseña o Desactivar)
+    $('mSalir').classList.toggle('oculto', S.rol === 'INSTALADOR' || S.rol === 'CAMPO');
     $('btnAvatar').textContent = iniciales(r.nombre).toUpperCase();
     $('mNombre').textContent = r.nombre;
     fechaPie(r.actualizado);
@@ -593,24 +671,32 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     configurarRol();
   }
 
-  // Permisos que manda el servidor según el rol: padron, valvulas, reportar, pdf
+  // Permisos que manda el servidor según el rol: padron, valvulas, reportar, pdf, seguimiento
+  var SECCIONES = { padron: 'Consulta de padrón', valv: 'Control de válvulas', seg: 'Seguimiento de válvulas' };
+  function permSec(sec){ return sec === 'padron' ? !!S.perm.padron : sec === 'valv' ? !!S.perm.valvulas : !!S.perm.seguimiento; }
   function configurarRol(){
-    $('navSecc').classList.toggle('oculto', !(S.perm.padron && S.perm.valvulas));
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#navSecc button'), function(b){
+      var ok = permSec(b.getAttribute('data-sec')); b.classList.toggle('oculto', !ok); if (ok) n++;
+    });
+    $('navSecc').classList.toggle('oculto', n < 2);
     $('vReporteBtn').classList.toggle('oculto', !S.perm.pdf);
-    irSeccion(S.perm.padron ? 'padron' : 'valv');
+    irSeccion(S.perm.padron ? 'padron' : S.perm.valvulas ? 'valv' : 'seg');
   }
 
   function irSeccion(sec){
-    if (sec === 'valv' && !S.perm.valvulas) sec = 'padron';
-    if (sec === 'padron' && !S.perm.padron) sec = 'valv';
+    if (!permSec(sec)) sec = S.perm.padron ? 'padron' : S.perm.valvulas ? 'valv' : 'seg';
     S.sec = sec;
-    var esV = sec === 'valv';
-    $('secPadron').classList.toggle('oculto', esV);
-    $('secValv').classList.toggle('oculto', !esV);
-    $('tituloSec').textContent = esV ? 'Control de válvulas' : 'Consulta de padrón';
+    $('secPadron').classList.toggle('oculto', sec !== 'padron');
+    $('secValv').classList.toggle('oculto', sec !== 'valv');
+    $('secSeg').classList.toggle('oculto', sec !== 'seg');
+    $('tituloSec').textContent = SECCIONES[sec];
     Array.prototype.forEach.call(document.querySelectorAll('#navSecc button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sec') === sec); });
     window.scrollTo(0,0);
-    if (esV) cargarValvulas(); else $('q').focus();
+    if (sec === 'valv') cargarValvulas(false);
+    else if (sec === 'seg') cargarSeguimiento();
+    else $('q').focus();
+    sincronizar();
   }
   Array.prototype.forEach.call(document.querySelectorAll('#navSecc button'), function(b){
     b.addEventListener('click', function(){ if (S.sec !== b.getAttribute('data-sec')) irSeccion(b.getAttribute('data-sec')); });
@@ -647,10 +733,12 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
   $('mClave').addEventListener('click', function(){ $('menuUsuario').classList.add('oculto'); abrirCambioClave(false); });
   $('mSalir').addEventListener('click', function(){
     $('menuUsuario').classList.add('oculto');
+    if (cola().length) { alert('Hay reportes guardados en este celular que todavía no se envían. Conéctate a internet para enviarlos antes de cerrar sesión.'); return; }
+    borrarLS(CLAVE_CACHE); borrarLS(CLAVE_PERFIL);
     var t = S.token; guardarToken(null);
     llamar('logout', [t], function(){}, { silencio: true, error: function(){} });
     $('lista').innerHTML = ''; $('ficha').classList.add('oculto'); $('resumen').classList.add('oculto'); $('q').value = '';
-    S.valv = null; $('vLista').innerHTML = ''; $('vHechosL').innerHTML = ''; $('vTiles').innerHTML = ''; $('vTerm').textContent = '0';
+    S.valv = null; S.seg = null; $('vLista').innerHTML = '';
     mostrar('vLogin');
   });
 
@@ -907,36 +995,33 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     return b;
   }
 
-  // ---------- válvulas ----------
-  function cargarValvulas(){
+  // ---------- válvulas (v10: lista simplificada, sin señal, foto y ubicación) ----------
+  var CLAVE_CACHE = 'padron_valv_cache', CLAVE_COLA = 'padron_valv_cola', CLAVE_ERR = 'padron_valv_errores', CLAVE_PERFIL = 'padron_perfil';
+  function leerLS(k, def){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e){ return def; } }
+  function guardarLS(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  function borrarLS(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function cola(){ return leerLS(CLAVE_COLA, []); }
+  function dmyIso(iso){ return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : ''; }
+  var sinRed = false;
+
+  function cargarValvulas(silencio){
+    if (!navigator.onLine) { usarCache(); return; }
     llamar('valvulasPendientes', [S.token], function(r){
+      sinRed = false; S.valvCacheT = ahoraTxt();
       S.valv = r;
-      llenarFiltros();
+      guardarLS(CLAVE_CACHE, { t: ahoraTxt(), data: r });
       pintarValvulas();
-    });
+      sincronizar();
+    }, { silencio: silencio, red: usarCache });
   }
-  $('vActualizar').addEventListener('click', cargarValvulas);
-
-  function llenarFiltros(){
-    var r = S.valv;
-    var si = $('fInstr'), prevI = si.value;
-    si.innerHTML = '<option value="">Todas</option>';
-    ORDEN_INSTR.forEach(function(k){ var o = el('option', null, r.instrucciones[k]); o.value = k; si.appendChild(o); });
-    si.value = prevI;
-    var sc = $('fCol'), prevC = sc.value, cols = {};
-    r.items.forEach(function(x){ cols[x.colonia || ''] = 1; });
-    sc.innerHTML = '<option value="">Todas</option>';
-    Object.keys(cols).sort(function(a, b){ return a.localeCompare(b, 'es'); }).forEach(function(k){
-      var o = el('option', null, k ? cap(k) : 'Sin colonia'); o.value = k || '__SIN__'; sc.appendChild(o);
-    });
-    sc.value = prevC;
-    if (sc.value !== prevC) sc.value = '';
+  function usarCache(){
+    sinRed = true;
+    var c = leerLS(CLAVE_CACHE, null);
+    if (c && c.data) { S.valv = c.data; S.valvCacheT = c.t; }
+    pintarValvulas();
   }
-
-  ['fInstr', 'fCol', 'fAtr'].forEach(function(id){ $(id).addEventListener('change', pintarValvulas); });
+  $('vActualizar').addEventListener('click', function(){ cargarValvulas(false); });
   $('fTxt').addEventListener('input', pintarValvulas);
-  $('fLimpiar').addEventListener('click', limpiarFiltros);
-  function limpiarFiltros(){ $('fInstr').value = ''; $('fCol').value = ''; $('fAtr').value = ''; $('fTxt').value = ''; pintarValvulas(); }
 
   function etiquetaAtraso(x){
     if (!x.fiIso) return { t: 'Sin fecha', c: 'c-gris' };
@@ -944,114 +1029,100 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     return { t: x.atraso + (x.atraso === 1 ? ' día de atraso' : ' días de atraso'), c: x.atraso >= 3 ? 'c-rojo' : 'c-ama' };
   }
 
-  function pintarValvulas(){
-    var r = S.valv; if (!r) return;
-    $('vHoy').textContent = 'Hoy ' + r.hoy + ' · atraso en días hábiles';
-
-    // Resumen (siempre del total, sin filtros). Pendientes = ESTATUS PENDIENTE en la hoja.
-    var n = { COLOCAR: 0, ABRIR: 0, RETIRAR: 0, CANCELAR: 0 }, atr = 0;
-    r.items.forEach(function(x){ n[x.instr] = (n[x.instr] || 0) + 1; if (x.atraso >= 1) atr++; });
-    var tiles = $('vTiles'); tiles.innerHTML = '';
-    function tile(etq, valor, cls, accion){
-      var b = el('button', 'tile' + (cls ? ' ' + cls : '')); b.type = 'button';
-      b.appendChild(el('b', null, String(valor))); b.appendChild(el('span', null, etq));
-      b.addEventListener('click', accion);
-      tiles.appendChild(b);
+  function pintarEstado(){
+    var n = cola().length, b = $('vEstado');
+    b.innerHTML = '';
+    if (sinRed || !navigator.onLine) {
+      b.className = 'v-banner amb';
+      b.appendChild(el('b', null, 'Sin conexión'));
+      b.appendChild(el('span', null, S.valvCacheT ? 'Se usa la lista descargada el ' + S.valvCacheT + '.' : 'No hay una lista guardada en este celular.'));
+      if (n) b.appendChild(el('span', null, n + (n === 1 ? ' reporte por enviar' : ' reportes por enviar') + '. Se envían solos cuando vuelva la señal.'));
+    } else if (n) {
+      b.className = 'v-banner azul';
+      b.appendChild(el('b', null, n + (n === 1 ? ' reporte por enviar' : ' reportes por enviar')));
+      b.appendChild(el('span', null, sincronizando ? 'Enviando…' : 'Se enviarán en unos momentos.'));
+    } else {
+      b.className = 'v-banner oculto';
     }
-    tile('Pendientes', r.items.length, 'princ', limpiarFiltros);
-    ORDEN_INSTR.forEach(function(k){ tile(r.instrucciones[k], n[k], '', function(){ $('fInstr').value = k; pintarValvulas(); }); });
-    tile('Atrasados', atr, atr ? 'alerta' : '', function(){ $('fAtr').value = 'A'; pintarValvulas(); });
-    tile('Realizados hoy', r.hechos.length, '', function(){ $('vHechos').open = true; $('vHechos').scrollIntoView({ behavior: 'smooth' }); });
-    $('vTerm').textContent = (r.terminados || 0).toLocaleString('es-MX');
-
-    // Filtros
-    var fi = $('fInstr').value, fc = $('fCol').value, fa = $('fAtr').value;
-    var palabras = norm($('fTxt').value).split(' ').filter(Boolean);
-    var lista = r.items.filter(function(x){
-      if (fi && x.instr !== fi) return false;
-      if (fc && (x.colonia || '__SIN__') !== fc) return false;
-      if (fa === '0' && x.atraso !== 0) return false;
-      if (fa === 'A' && x.atraso < 1) return false;
-      if (fa === '1' && (x.atraso < 1 || x.atraso > 2)) return false;
-      if (fa === '3' && x.atraso < 3) return false;
-      if (palabras.length) { var t = ' ' + norm(x.cuenta + ' ' + x.dom) + ' '; if (!palabras.every(function(p){ return t.indexOf(p) !== -1; })) return false; }
-      return true;
-    });
-    $('vConteo').textContent = lista.length === r.items.length
-      ? (r.items.length === 1 ? '1 trabajo pendiente' : r.items.length + ' trabajos pendientes')
-      : lista.length + ' de ' + r.items.length + ' pendientes';
-
-    var cont = $('vLista'); cont.innerHTML = '';
-    if (!lista.length) {
-      cont.appendChild(el('div', 'vacio', r.items.length ? 'No hay pendientes con estos filtros.' : 'No hay trabajos pendientes. Todo está al día.'));
-    }
-    ORDEN_INSTR.forEach(function(k){
-      var deTipo = lista.filter(function(x){ return x.instr === k; });
-      if (!deTipo.length) return;
-      var g = el('section', 'v-grupo');
-      var cab = el('div', 'v-grupo-cab'); cab.appendChild(el('span', null, r.instrucciones[k])); cab.appendChild(el('span', null, String(deTipo.length)));
-      g.appendChild(cab);
-      var porCol = {};
-      deTipo.forEach(function(x){ (porCol[x.colonia || ''] = porCol[x.colonia || ''] || []).push(x); });
-      Object.keys(porCol).sort(function(a, b){ return (a || 'ZZZ').localeCompare(b || 'ZZZ', 'es'); }).forEach(function(col){
-        var items = porCol[col].sort(function(a, b){ return b.atraso - a.atraso || a.cuenta.localeCompare(b.cuenta, 'es', { numeric: true }); });
-        g.appendChild(el('div', 'v-col', (col ? cap(col) : 'Sin colonia') + ' · ' + items.length));
-        items.forEach(function(x){ g.appendChild(tarjetaValv(x)); });
-      });
-      cont.appendChild(g);
-    });
-
-    // Realizados hoy
-    $('vHechosT').textContent = 'Realizados hoy (' + r.hechos.length + ')';
-    var hl = $('vHechosL'); hl.innerHTML = '';
-    if (!r.hechos.length) hl.appendChild(el('p', 'ayuda', 'Todavía no hay trabajos reportados hoy.'));
-    r.hechos.slice().sort(function(a, b){ return a.cuenta.localeCompare(b.cuenta, 'es', { numeric: true }); }).forEach(function(h){
-      var fila = el('div', 'h-fila');
-      var tx = el('div', 'tx');
-      tx.appendChild(el('b', null, 'Cuenta ' + h.cuenta + ' · ' + h.accTxt));
-      tx.appendChild(el('span', null, (h.dom || 'Sin domicilio') + ' · ' + (r.instrucciones[h.instr] || '') + ' · ejecutado el ' + h.fe + (h.equipo ? ' · ' + h.equipo : '')));
-      if (h.com) tx.appendChild(el('span', null, h.com));
-      fila.appendChild(tx);
-      if (h.ultima && S.perm.reportar) {
-        var b = el('button', 'btn-sec', 'Corregir'); b.type = 'button';
-        b.addEventListener('click', function(){ abrirReporte('corregir', h); });
-        fila.appendChild(b);
-      }
-      hl.appendChild(fila);
-    });
+    var errs = leerLS(CLAVE_ERR, []), e = $('vErrores');
+    e.innerHTML = '';
+    e.classList.toggle('oculto', !errs.length);
+    if (!errs.length) return;
+    e.appendChild(el('b', null, errs.length === 1 ? '1 reporte no se pudo enviar' : errs.length + ' reportes no se pudieron enviar'));
+    errs.forEach(function(x){ e.appendChild(el('span', null, 'Cuenta ' + x.cuenta + ' · ' + x.accTxt + ' · ' + x.fecha + '. ' + x.mensaje)); });
+    var bt = el('button', 'btn-sec', 'Entendido'); bt.type = 'button';
+    bt.addEventListener('click', function(){ borrarLS(CLAVE_ERR); pintarEstado(); });
+    e.appendChild(bt);
   }
 
-  function tarjetaValv(x){
-    var cls = x.atraso >= 3 ? ' a3' : x.atraso >= 1 ? ' a1' : '';
+  function pintarValvulas(){
+    pintarEstado();
+    var r = S.valv, cont = $('vLista');
+    cont.innerHTML = '';
+    if (!r) {
+      $('vNPend').textContent = '0'; $('vNTerm').textContent = '0'; $('vConteo').textContent = '';
+      if (sinRed) cont.appendChild(el('div', 'vacio', 'Sin conexión y sin una lista guardada en este celular. Conéctate a internet una vez para descargarla.'));
+      return;
+    }
+    $('vHoy').textContent = 'Hoy ' + r.hoy + ' · al reportar, el trabajo sale de la lista';
+    var envio = {};
+    cola().forEach(function(x){ envio[x.id] = x; });
+    var porEnviar = r.items.filter(function(x){ return envio[x.id]; });
+    var pend = r.items.filter(function(x){ return !envio[x.id]; });
+    $('vNPend').textContent = pend.length;
+    $('vNTerm').textContent = (r.terminadosSemana || 0) + porEnviar.length;
+
+    var palabras = norm($('fTxt').value).split(' ').filter(Boolean);
+    function pasa(x){ if (!palabras.length) return true; var t = ' ' + norm(x.cuenta + ' ' + x.dom) + ' '; return palabras.every(function(p){ return t.indexOf(p) !== -1; }); }
+    var lista = pend.filter(pasa).sort(function(a, b){ return b.atraso - a.atraso || a.cuenta.localeCompare(b.cuenta, 'es', { numeric: true }); });
+    var enviar = porEnviar.filter(pasa);
+    $('vConteo').textContent = palabras.length
+      ? lista.length + ' de ' + pend.length + ' pendientes'
+      : (pend.length === 1 ? '1 pendiente' : pend.length + ' pendientes') + ' · primero los más atrasados';
+    enviar.forEach(function(x){ cont.appendChild(tarjetaValv(x, envio[x.id])); });
+    if (!lista.length && !enviar.length) {
+      cont.appendChild(el('div', 'vacio', pend.length ? 'No hay pendientes con esa búsqueda.' : 'No hay trabajos pendientes. Todo está al día.'));
+    }
+    lista.forEach(function(x){ cont.appendChild(tarjetaValv(x, null)); });
+  }
+
+  function tarjetaValv(x, enCola){
+    var cls = enCola ? '' : x.atraso >= 3 ? ' a3' : x.atraso >= 1 ? ' a1' : '';
     var d = el('article', 'v-tar' + cls);
-    var top = el('div', 'top'); var a = etiquetaAtraso(x);
+    var top = el('div', 'top');
     top.appendChild(el('span', 'cta', 'Cuenta ' + x.cuenta));
-    top.appendChild(el('span', 'chip ' + a.c, a.t));
+    if (enCola) top.appendChild(el('span', 'chip c-azul', 'Por enviar'));
+    else { var a = etiquetaAtraso(x); top.appendChild(el('span', 'chip ' + a.c, a.t)); }
     d.appendChild(top);
     d.appendChild(el('span', 'dom', x.dom || 'Sin domicilio en la tabla'));
-    d.appendChild(el('span', 'meta', x.fi ? 'Instrucción del ' + x.fi : 'Instrucción sin fecha'));
+    d.appendChild(el('span', 'meta', (S.valv.instrucciones[x.instr] || '') + ' · ' + (x.fi ? 'instrucción del ' + x.fi : 'instrucción sin fecha')));
+    if (enCola) {
+      d.appendChild(el('span', 'meta t-azul', 'Reportado sin señal: ' + enCola.accTxt + ' · ' + dmyIso(enCola.fecha) + '. Guardado en el celular; se enviará al volver la señal.'));
+      return d;
+    }
     if (x.yaPago) d.appendChild(el('div', 'v-alerta c-verde', 'Ya pagó: verificar antes de colocar'));
     if (x.com) d.appendChild(el('span', 'com', x.com));
     if (S.perm.reportar) {
       var b = el('button', 'btn-rep', 'Reportar'); b.type = 'button';
-      b.addEventListener('click', function(){ abrirReporte('reportar', x); });
+      b.addEventListener('click', function(){ abrirReporte(x); });
       d.appendChild(b);
     }
     return d;
   }
 
-  // ---------- reporte de campo ----------
-  function abrirReporte(modo, x){
+  // ---------- reportar: ubicación, foto y confirmación ----------
+  var GEO = { estado: 'nada', fallos: 0 };
+  function abrirReporte(x){
     var r = S.valv;
-    S.rep = { modo: modo, x: x };
-    $('mTit').textContent = (modo === 'corregir' ? 'Corregir · ' : 'Reportar · ') + 'Cuenta ' + x.cuenta;
+    S.rep = { x: x, foto: null, fotoKB: 0, datos: null };
+    $('mTit').textContent = 'Reportar · Cuenta ' + x.cuenta;
     $('mSub').textContent = (r.instrucciones[x.instr] || '') + (x.dom ? ' · ' + x.dom : '');
     var opc = $('mOpc'); opc.innerHTML = '';
     var acciones = r.acciones[x.instr] || [];
     acciones.forEach(function(a){
       var l = el('label', 'opcion');
       var i = el('input'); i.type = 'radio'; i.name = 'acc'; i.value = a.c;
-      if ((modo === 'corregir' && a.c === x.acc) || acciones.length === 1) i.checked = true;
+      if (acciones.length === 1) i.checked = true;
       i.addEventListener('change', actualizarOpciones);
       l.appendChild(i); l.appendChild(document.createTextNode(a.t));
       opc.appendChild(l);
@@ -1061,19 +1132,99 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
     var se = $('mEquipo'); se.innerHTML = '';
     var o0 = el('option', null, 'Elige el equipo'); o0.value = ''; se.appendChild(o0);
     (r.equipos || []).forEach(function(e){ var o = el('option', null, e); o.value = e; se.appendChild(o); });
-    se.value = modo === 'corregir' && x.equipo && (r.equipos || []).indexOf(x.equipo) !== -1 ? x.equipo : '';
-    $('mFecha').max = r.hoyIso;
+    var hoyIso = isoLocal(new Date());
+    $('mFecha').max = hoyIso;
     $('mFecha').min = x.fiIso || '';
-    $('mFecha').value = modo === 'corregir' ? (x.feIso || r.hoyIso) : r.hoyIso;
+    $('mFecha').value = hoyIso;
     $('mCom').maxLength = r.maxComentario || 300;
-    $('mCom').value = modo === 'corregir' ? (x.com || '') : '';
+    $('mCom').value = '';
+    $('mFoto').value = '';
+    $('mFotoPrev').classList.add('oculto'); $('mFotoPrev').removeAttribute('src');
+    if (!(GEO.estado === 'ok' && Date.now() - GEO.t < 120000)) GEO = { estado: 'nada', fallos: 0 };
     msg('mMsg', '');
     actualizarOpciones();
+    pintarUbic(); pintarFoto();
     $('vModal').classList.remove('oculto');
+    // Si el permiso ya se dio antes, busca la ubicación sin esperar el botón
+    try {
+      if (GEO.estado === 'nada' && navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then(function(p){ if (p.state === 'granted' && GEO.estado === 'nada') pedirUbicacion(); }).catch(function(){});
+      }
+    } catch(e){}
+  }
+
+  function pedirUbicacion(){
+    if (!navigator.geolocation) { GEO.estado = 'fallo'; GEO.fallos++; pintarUbic(); pintarFoto(); return; }
+    GEO.estado = 'buscando'; pintarUbic(); pintarFoto();
+    navigator.geolocation.getCurrentPosition(function(p){
+      GEO = { estado: 'ok', fallos: GEO.fallos, lat: p.coords.latitude, lng: p.coords.longitude, prec: p.coords.accuracy, t: Date.now() };
+      pintarUbic(); pintarFoto();
+    }, function(err){
+      GEO.fallos++;
+      GEO.estado = err && err.code === 1 ? 'negado' : 'fallo';
+      pintarUbic(); pintarFoto();
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 });
+  }
+  // Al tomar la foto, actualiza la coordenada a ese momento (si falla, se queda la anterior)
+  function refrescarUbicacion(){
+    if (GEO.estado !== 'ok' || !navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function(p){
+      GEO.lat = p.coords.latitude; GEO.lng = p.coords.longitude; GEO.prec = p.coords.accuracy; GEO.t = Date.now();
+      pintarUbic();
+    }, function(){}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+  }
+  function pintarUbic(){
+    var c = $('mUbic'); c.innerHTML = '';
+    var est = GEO.estado;
+    if (est === 'ok') { c.appendChild(el('span', 'ubic-ok', 'Ubicación lista' + (GEO.prec ? ' (precisión ±' + Math.round(GEO.prec) + ' m)' : ''))); return; }
+    if (est === 'buscando') { c.appendChild(el('span', 'ubic-txt', 'Buscando la ubicación del celular… puede tardar unos segundos.')); return; }
+    if (est === 'negado') c.appendChild(el('span', 'ubic-err', 'El permiso de ubicación está bloqueado. Enciende la ubicación del celular (Ajustes → Ubicación) y permite la ubicación para esta página en el navegador (candado junto a la dirección → Permisos → Ubicación → Permitir).'));
+    else if (est === 'fallo') c.appendChild(el('span', 'ubic-err', 'No se pudo obtener la ubicación. Revisa que la ubicación del celular esté encendida (Ajustes → Ubicación) y, si puedes, sal a un lugar abierto.'));
+    else c.appendChild(el('span', 'ubic-txt', 'Activa la ubicación para poder tomar la foto.'));
+    var b = el('button', 'btn-ubic', est === 'nada' ? 'Activar ubicación' : 'Ya lo activé, intentar de nuevo'); b.type = 'button';
+    b.addEventListener('click', pedirUbicacion);
+    c.appendChild(b);
+    if (GEO.fallos >= 2) c.appendChild(el('span', 'ubic-txt', 'Puedes continuar sin ubicación: el reporte quedará marcado como «Sin ubicación» para que lo revise un administrador.'));
+  }
+  function fotoPermitida(){ return GEO.estado === 'ok' || GEO.fallos >= 2; }
+  function pintarFoto(){
+    var ok = fotoPermitida(), lista = S.rep && S.rep.foto;
+    $('mFoto').disabled = !ok;
+    $('mFotoBtn').classList.toggle('deshab', !ok);
+    $('mFotoBtnT').textContent = lista ? 'Tomar otra' : 'Tomar foto';
+    $('mFotoTxt').textContent = lista ? 'Foto lista · ' + S.rep.fotoKB + ' KB' : (ok ? 'Toma una foto de la válvula, la toma o la fachada.' : 'Primero activa la ubicación.');
+    $('mFotoTxt').className = 'ayuda' + (lista ? ' t-verde' : '');
+  }
+  $('mFoto').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if (!f || !S.rep) return;
+    refrescarUbicacion();
+    $('mFotoTxt').textContent = 'Procesando foto…';
+    reducirFoto(f, function(url){
+      if (!url) { msg('mMsg', 'No se pudo leer la foto. Intenta de nuevo.'); pintarFoto(); return; }
+      S.rep.foto = url; S.rep.fotoKB = Math.round(url.length * 0.75 / 1024);
+      $('mFotoPrev').src = url; $('mFotoPrev').classList.remove('oculto');
+      msg('mMsg', '');
+      pintarFoto();
+    });
+  });
+  function reducirFoto(file, cb){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var max = 1280, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      var q = 0.7, out = cv.toDataURL('image/jpeg', q);
+      while (out.length > 360000 && q > 0.35) { q -= 0.1; out = cv.toDataURL('image/jpeg', q); }
+      cb(out);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); cb(null); };
+    img.src = url;
   }
 
   function accionElegida(){ var s = document.querySelector('#mOpc input:checked'); return s ? s.value : ''; }
-
   function actualizarOpciones(){
     Array.prototype.forEach.call(document.querySelectorAll('#mOpc .opcion'), function(l){ l.classList.toggle('sel', l.querySelector('input').checked); });
     var ob = S.valv && S.valv.obligatorio.indexOf(accionElegida()) !== -1;
@@ -1083,30 +1234,208 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
   function actualizarContador(){ $('mCont').textContent = $('mCom').value.length + '/' + ($('mCom').maxLength || 300); }
   $('mCom').addEventListener('input', actualizarContador);
 
-  function cerrarModal(){ $('vModal').classList.add('oculto'); S.rep = null; }
+  function cerrarModal(){ $('vModal').classList.add('oculto'); $('vConf').classList.add('oculto'); S.rep = null; }
   $('mCancelar').addEventListener('click', cerrarModal);
   $('vModal').addEventListener('click', function(e){ if (e.target === this) cerrarModal(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('vModal').classList.contains('oculto')) cerrarModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (!$('vConf').classList.contains('oculto')) { $('vConf').classList.add('oculto'); return; }
+    if (!$('vModal').classList.contains('oculto')) cerrarModal();
+  });
 
   $('fRep').addEventListener('submit', function(ev){
     ev.preventDefault();
     if (!S.rep) return;
-    var acc = accionElegida(), fecha = $('mFecha').value, com = $('mCom').value.trim(), equipo = $('mEquipo').value;
+    var x = S.rep.x, acc = accionElegida(), fecha = $('mFecha').value, com = $('mCom').value.trim(), equipo = $('mEquipo').value;
+    var hoyIso = isoLocal(new Date());
     if (!acc) { msg('mMsg', 'Elige la acción realizada.'); return; }
     if (!equipo && (S.valv.equipos || []).length) { msg('mMsg', 'Elige el equipo que realizó el trabajo.'); return; }
     if (!fecha) { msg('mMsg', 'Indica la fecha de ejecución.'); return; }
-    if (fecha > S.valv.hoyIso) { msg('mMsg', 'La fecha de ejecución no puede ser futura.'); return; }
-    if (S.rep.x.fiIso && fecha < S.rep.x.fiIso) { msg('mMsg', 'La fecha de ejecución no puede ser anterior a la fecha de instrucción.'); return; }
+    if (fecha > hoyIso) { msg('mMsg', 'La fecha de ejecución no puede ser futura.'); return; }
+    if (x.fiIso && fecha < x.fiIso) { msg('mMsg', 'La fecha de ejecución no puede ser anterior a la fecha de instrucción.'); return; }
     if (!com && S.valv.obligatorio.indexOf(acc) !== -1) { msg('mMsg', 'Para esta acción el comentario es obligatorio: explica qué pasó.'); return; }
-    var fn = S.rep.modo === 'corregir' ? 'corregirValvula' : 'reportarValvula';
-    llamar(fn, [S.token, S.rep.x.id, acc, fecha, com, equipo], function(res){
-      if (!res.ok) { msg('mMsg', res.mensaje); return; }
-      var corr = S.rep.modo === 'corregir';
-      cerrarModal();
-      toast(corr ? 'Corrección guardada' : 'Reporte guardado');
-      cargarValvulas();
-    }, { error: function(m){ msg('mMsg', m); } });
+    if (!fotoPermitida()) { msg('mMsg', 'Activa la ubicación del celular para continuar.'); return; }
+    if (!S.rep.foto) { msg('mMsg', 'Toma la foto de evidencia.'); return; }
+    var accTxt = acc;
+    (S.valv.acciones[x.instr] || []).forEach(function(a){ if (a.c === acc) accTxt = a.t; });
+    var conUb = GEO.estado === 'ok';
+    S.rep.datos = {
+      clientId: 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+      id: x.id, cuenta: x.cuenta, dom: x.dom, instr: x.instr, acc: acc, accTxt: accTxt, fecha: fecha, com: com, equipo: equipo,
+      lat: conUb ? GEO.lat : null, lng: conUb ? GEO.lng : null, prec: conUb ? GEO.prec : null, sinUbicacion: !conUb,
+      foto: S.rep.foto, origen: 'APP', creado: ahoraTxt()
+    };
+    abrirConfirmacion(S.rep.datos);
   });
+
+  function filaConf(c, et, v){ var f = el('div', 'f'); f.appendChild(el('span', null, et)); f.appendChild(el('b', null, v)); c.appendChild(f); }
+  function abrirConfirmacion(d){
+    var c = $('cDatos'); c.innerHTML = '';
+    filaConf(c, 'Cuenta', d.cuenta);
+    filaConf(c, 'Domicilio', d.dom || '—');
+    var a = el('div', 'conf-acc'); a.appendChild(el('span', null, 'Acción realizada')); a.appendChild(el('b', null, d.accTxt.toUpperCase())); c.appendChild(a);
+    filaConf(c, 'Fecha', dmyIso(d.fecha));
+    if (d.equipo) filaConf(c, 'Equipo', d.equipo);
+    filaConf(c, 'Foto', 'Lista');
+    filaConf(c, 'Ubicación', d.sinUbicacion ? 'Sin ubicación' : 'Lista');
+    $('vConf').classList.remove('oculto');
+    $('cSi').focus();
+  }
+  $('cNo').addEventListener('click', function(){ $('vConf').classList.add('oculto'); });
+  $('cSi').addEventListener('click', function(){
+    $('vConf').classList.add('oculto');
+    if (S.rep && S.rep.datos) enviarReporte(S.rep.datos);
+  });
+
+  function enviarReporte(d){
+    if (!navigator.onLine) { encolar(d); return; }
+    llamar('reportarValvula', [S.token, d], function(res){
+      if (res.ok) { cerrarModal(); toast('Reporte guardado'); cargarValvulas(true); return; }
+      if (res.duplicado) { agregarError(d, res.mensaje); cerrarModal(); cargarValvulas(true); return; }
+      msg('mMsg', res.mensaje || 'No se pudo guardar el reporte.');
+    }, { error: function(m){ msg('mMsg', m); }, red: function(){ encolar(d); } });
+  }
+  function encolar(d){
+    d.origen = 'SIN_SENAL';
+    var q = cola(); q.push(d);
+    if (!guardarLS(CLAVE_COLA, q)) { msg('mMsg', 'No hay espacio en el celular para guardar más reportes sin señal. Conéctate a internet para enviar los que ya están guardados.'); return; }
+    cerrarModal();
+    if (!navigator.onLine) sinRed = true;
+    toast('Guardado en el celular. Se enviará solo al volver la señal.');
+    pintarValvulas();
+  }
+  function quitarDeCola(id){ guardarLS(CLAVE_COLA, cola().filter(function(x){ return x.clientId !== id; })); }
+  function agregarError(d, m){
+    var errs = leerLS(CLAVE_ERR, []);
+    errs.push({ cuenta: d.cuenta, accTxt: d.accTxt, fecha: dmyIso(d.fecha), mensaje: m || 'No se pudo guardar.' });
+    guardarLS(CLAVE_ERR, errs.slice(-20));
+  }
+
+  // Envía los reportes guardados sin señal, uno por uno. Si se corta la red, se detiene y lo intenta después.
+  var sincronizando = false;
+  function sincronizar(){
+    if (sincronizando || !S.token || !navigator.onLine || !cola().length) return;
+    sincronizando = true;
+    if (S.sec === 'valv') pintarEstado();
+    var enviados = 0;
+    function fin(){
+      sincronizando = false;
+      if (enviados) { toast(enviados === 1 ? '1 reporte enviado' : enviados + ' reportes enviados'); if (S.sec === 'valv') cargarValvulas(true); }
+      else if (S.sec === 'valv') pintarValvulas();
+    }
+    (function siguiente(){
+      var q = cola();
+      if (!q.length) { fin(); return; }
+      var d = q[0];
+      llamar('reportarValvula', [S.token, d], function(res){
+        quitarDeCola(d.clientId);
+        if (res.ok) enviados++;
+        else agregarError(d, res.mensaje);
+        siguiente();
+      }, { silencio: true, red: fin, error: fin });
+    })();
+  }
+  // Al volver la señal: espera unos segundos a que la red se estabilice y envía lo guardado
+  window.addEventListener('online', function(){
+    sinRed = false;
+    setTimeout(function(){ if (!S.token) return; if (S.sec === 'valv') cargarValvulas(true); else sincronizar(); }, 3000);
+  });
+  window.addEventListener('offline', function(){ sinRed = true; if (S.sec === 'valv') pintarValvulas(); });
+  setInterval(function(){ if (S.token) sincronizar(); }, 60000);
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && S.token) sincronizar(); });
+
+  // ---------- seguimiento (ADMIN y DIRECCIÓN) ----------
+  var LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/';
+  var mapa = null, capaMapa = null;
+  function cargarLeaflet(cb){
+    if (window.L) { cb(); return; }
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = LEAFLET + 'leaflet.css'; document.head.appendChild(css);
+    var s = document.createElement('script'); s.src = LEAFLET + 'leaflet.js';
+    s.onload = function(){ cb(); }; s.onerror = function(){ cb(true); };
+    document.head.appendChild(s);
+  }
+  function cargarSeguimiento(){
+    llamar('seguimientoValvulas', [S.token, $('sPer').value, $('sEq').value], function(r){ S.seg = r; pintarSeguimiento(); });
+  }
+  $('sPer').addEventListener('change', cargarSeguimiento);
+  $('sEq').addEventListener('change', cargarSeguimiento);
+  $('sAct').addEventListener('click', cargarSeguimiento);
+
+  function chipSeg(cont, txt, cls){ cont.appendChild(el('span', 'chip ' + cls, txt)); }
+  function enlaceSeg(cont, txt, url){ if (!url) return; var a = el('a', null, txt); a.href = url; a.target = '_blank'; a.rel = 'noopener'; cont.appendChild(a); }
+  function pintarSeguimiento(){
+    var r = S.seg;
+    $('sRango').textContent = (r.desde === r.hasta ? r.hasta : 'Del ' + r.desde + ' al ' + r.hasta) + ' · por fecha de registro';
+    if (r.urlHoja) $('sHoja').href = r.urlHoja;
+    var se = $('sEq'), prev = se.value;
+    se.innerHTML = '<option value="">Todos</option>';
+    (r.listaEquipos || []).forEach(function(e){ var o = el('option', null, e); o.value = e; se.appendChild(o); });
+    se.value = prev; if (se.value !== prev) se.value = '';
+
+    var k = $('sKpis'); k.innerHTML = '';
+    function kp(v, etq, rojo){ var d = el('div', 'tile' + (rojo ? ' alerta' : '')); d.style.cursor = 'default'; d.appendChild(el('b', null, String(v))); d.appendChild(el('span', null, etq)); k.appendChild(d); }
+    kp(r.kpis.reportes, 'Reportes');
+    kp(r.kpis.promedio == null ? '—' : r.kpis.promedio + ' días', 'Promedio de atención');
+    kp(r.kpis.sinUbicacion, 'Sin ubicación', r.kpis.sinUbicacion > 0);
+    kp(r.kpis.sinSenal, 'Guardados sin señal');
+
+    var b = $('sBit'); b.innerHTML = '';
+    if (!r.reportes.length) b.appendChild(el('p', 'ayuda', 'No hay reportes en este periodo.'));
+    r.reportes.forEach(function(x){
+      var ev = el('div', 'ev');
+      var dot = el('span', 'dot'); dot.style.background = x.sinUbicacion ? '#A3211B' : x.sinSenal ? '#2E6DB4' : '#1E6B34';
+      ev.appendChild(dot);
+      var tx = el('div', 'tx');
+      var tit = el('div', 'tit'); tit.appendChild(el('b', null, 'Cuenta ' + x.cuenta + ' · ' + x.acc)); tit.appendChild(el('span', 'ayuda', x.hora)); tx.appendChild(tit);
+      tx.appendChild(el('span', 'det', [x.equipo, x.usuario, x.instr, x.fe ? 'ejecutado ' + x.fe : ''].filter(Boolean).join(' · ')));
+      var ch = el('div', 'chips');
+      if (x.sinUbicacion) chipSeg(ch, 'Sin ubicación', 'c-rojo');
+      else if (x.prec != null) chipSeg(ch, 'Precisión ±' + x.prec + ' m', 'c-gris');
+      if (x.sinSenal) chipSeg(ch, 'Guardado sin señal', 'c-azul');
+      enlaceSeg(ch, 'Ver foto', x.foto); enlaceSeg(ch, 'Abrir mapa', x.mapa);
+      tx.appendChild(ch);
+      ev.appendChild(tx);
+      b.appendChild(ev);
+    });
+
+    var t = $('sEqT'); t.innerHTML = '';
+    var th = el('tr');
+    ['Equipo', 'Terminados', 'No encontrados', 'Sin ubicación', 'Guardados sin señal', 'Promedio de atención'].forEach(function(h, i){ th.appendChild(el('th', i ? 'n' : null, h)); });
+    var thead = el('thead'); thead.appendChild(th); t.appendChild(thead);
+    var tb = el('tbody');
+    if (!r.equipos.length) { var tr0 = el('tr'); var td0 = el('td', null, 'Sin reportes en este periodo.'); td0.colSpan = 6; tr0.appendChild(td0); tb.appendChild(tr0); }
+    r.equipos.forEach(function(e){
+      var tr = el('tr'); tr.appendChild(el('td', null, e.equipo));
+      [e.terminados, e.ne, e.sinUbicacion, e.sinSenal, e.promedio == null ? '—' : e.promedio + ' días'].forEach(function(v){ tr.appendChild(el('td', 'n', String(v))); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+
+    cargarLeaflet(function(err){
+      if (err || !window.L) { $('sMapa').textContent = 'No se pudo cargar el mapa. Revisa tu conexión a internet.'; return; }
+      if (!mapa) {
+        mapa = L.map('sMapa');
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(mapa);
+      }
+      if (capaMapa) capaMapa.remove();
+      capaMapa = L.layerGroup().addTo(mapa);
+      var pts = [];
+      r.reportes.forEach(function(x){
+        if (x.lat == null || x.lng == null) return;
+        var m = L.circleMarker([x.lat, x.lng], { radius: 8, color: '#fff', weight: 2, fillColor: x.sinSenal ? '#2E6DB4' : '#1E6B34', fillOpacity: 1 });
+        var p = el('div'); p.style.fontSize = '13px';
+        p.appendChild(el('b', null, 'Cuenta ' + x.cuenta + ' · ' + x.acc)); p.appendChild(el('br'));
+        p.appendChild(document.createTextNode([x.hora, x.equipo, x.usuario].filter(Boolean).join(' · '))); p.appendChild(el('br'));
+        p.appendChild(document.createTextNode(x.dom)); p.appendChild(el('br'));
+        enlaceSeg(p, 'Ver foto', x.foto);
+        m.bindPopup(p);
+        capaMapa.addLayer(m);
+        pts.push([x.lat, x.lng]);
+      });
+      if (pts.length) mapa.fitBounds(pts, { padding: [30, 30], maxZoom: 17 }); else mapa.setView([21.3567, -101.9298], 13);
+      setTimeout(function(){ mapa.invalidateSize(); }, 60);
+    });
+  }
 
   // ---------- reporte semanal ----------
   function isoLocal(d){ return d.getFullYear() + '-' + dosD(d.getMonth() + 1) + '-' + dosD(d.getDate()); }
@@ -1348,7 +1677,13 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ 
   var t = leerToken();
   if (t) {
     S.token = t;
-    llamar('estado', [t], function(r){ entrar(r); }, { error: function(){ guardarToken(null); mostrar('vLogin'); } });
+    llamar('estado', [t], function(r){ entrar(r); }, {
+      error: function(){ guardarToken(null); mostrar('vLogin'); },
+      red: function(){
+        var p = leerLS(CLAVE_PERFIL, null);
+        if (p) { entrar(p); toast('Sin conexión: se usa la información guardada en el celular'); } else mostrar('vLogin');
+      }
+    });
   } else {
     mostrar('vLogin');
   }
